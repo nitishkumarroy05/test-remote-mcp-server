@@ -8,7 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 # --- Paths ---
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
+DB_PATH = os.environ.get(
+    "DB_PATH",
+    "/tmp/expenses.db" if os.name != "nt" else os.path.join(os.path.dirname(__file__), "expenses.db")
+)
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
 
 # --- MCP App ---
